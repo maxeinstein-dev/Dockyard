@@ -499,6 +499,21 @@ fn press_code(key: &str) -> Option<usize> {
     Some(index.parse::<usize>().ok()? * 2 + close)
 }
 
+/// Lets go of the card and what draws it, on the main thread, as the app
+/// ends: Direct2D by software (WARP) left in the thread's storage would be
+/// dropped inside `ExitProcess`, after Windows has ended WARP's threads, and
+/// crash the process (`native_dock::shutdown` says the same of the docks).
+/// The window goes with the process.
+pub fn shutdown() {
+    hide();
+    let preview = PREVIEW.with(|slot| {
+        slot.try_borrow_mut()
+            .ok()
+            .and_then(|mut preview| preview.take())
+    });
+    drop(preview);
+}
+
 /// Hides the card, if one shows.
 pub fn hide() {
     let hidden = PREVIEW.with_borrow_mut(|preview| {

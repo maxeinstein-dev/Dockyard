@@ -373,6 +373,12 @@ pub(crate) fn release_on_exit<R: Runtime>(app: &AppHandle<R>) {
         // end of the process, it crashed every exit.
         windows::launcher::shutdown();
         windows::native_dock::shutdown();
+        // The previews, the Agenda's card and an open menu draw by
+        // software (WARP): at the end of the process, it crashed every
+        // shutdown, logoff and installer that closed the app.
+        windows::previews::shutdown();
+        windows::agenda::shutdown();
+        windows::menu::shutdown();
     }
     // The process ends without closing the widget database:
     // leave the file complete on its own, `-wal` applied.
