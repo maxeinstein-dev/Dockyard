@@ -237,6 +237,14 @@ pub fn show(request: Request) {
     }
 }
 
+/// Lets go of the card and what draws it, on the main thread, as the app
+/// ends: for the same reason as the previews (`previews::shutdown`). The
+/// window goes with the process.
+pub fn shutdown() {
+    let card = CARD.with(|slot| slot.try_borrow_mut().ok().and_then(|mut card| card.take()));
+    drop(card);
+}
+
 /// Hides the card, if one shows.
 pub fn hide() {
     let hwnd = CARD.with_borrow_mut(|card| {

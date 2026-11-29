@@ -36,6 +36,7 @@ pub mod pomodoro;
 pub mod power;
 pub mod previews;
 pub mod program_name;
+pub mod session;
 pub mod settings;
 pub mod skin;
 pub mod system_activity;

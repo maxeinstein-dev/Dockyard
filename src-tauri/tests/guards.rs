@@ -705,6 +705,55 @@ fn exit_checkpoints_the_widget_database() {
     }
 }
 
+/// What draws with Direct2D and keeps it in the main thread's storage
+/// (`thread_local!`) must let go of it in `release_on_exit`. Left there, it
+/// is dropped inside `ExitProcess`, after Windows has ended the other
+/// threads, and Direct2D crashes the process: DXGI refuses the call (the
+/// dock, before `1b8f34c`) or WARP, the software rasterizer, raises
+/// `STATUS_INVALID_PARAMETER` (the previews and the Agenda's card, at every
+/// shutdown, logoff or installer that closed the app). A module is a folder
+/// of `src/windows` or a file directly in it.
+#[test]
+fn what_draws_with_direct2d_lets_go_of_it_on_exit() {
+    let windows = manifest_dir().join("src/windows");
+    let mut files = Vec::new();
+    rust_files(&windows, &mut files);
+    // Module name → (draws with Direct2D, keeps a thread_local).
+    let mut modules: std::collections::BTreeMap<String, (bool, bool)> = Default::default();
+    for file in &files {
+        let inside = file.trim_start_matches("src/windows/");
+        let module = inside
+            .split_once('/')
+            .map_or_else(|| inside.trim_end_matches(".rs"), |(folder, _)| folder);
+        let code = rust_code(file);
+        let entry = modules.entry(module.to_owned()).or_default();
+        entry.0 |=
+            code.contains("CreateHwndRenderTarget(") || code.contains("CreateDCRenderTarget(");
+        entry.1 |= code.contains("thread_local!");
+    }
+    let drawing: Vec<&String> = modules
+        .iter()
+        .filter(|(_, (draws, keeps))| *draws && *keeps)
+        .map(|(module, _)| module)
+        .collect();
+    assert!(
+        drawing.len() >= 5,
+        "found only {drawing:?} drawing with Direct2D from a thread_local"
+    );
+    let source = rust_code("src/lib.rs");
+    let release = block_after(&source, "fn release_on_exit", "src/lib.rs");
+    let missing: Vec<String> = drawing
+        .iter()
+        .map(|module| format!("windows::{module}::shutdown()"))
+        .filter(|call| !release.contains(call.as_str()))
+        .collect();
+    assert!(
+        missing.is_empty(),
+        "src/lib.rs: `release_on_exit` must let go of Direct2D before the process ends: \
+         it must call {missing:?}"
+    );
+}
+
 #[test]
 fn the_updater_installs_only_after_the_app_lets_go() {
     // On Windows the updater's `install` ends the process without

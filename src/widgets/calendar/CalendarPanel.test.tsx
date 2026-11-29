@@ -433,6 +433,48 @@ describe("CalendarPanel › Ciclo (spec 0031)", () => {
     );
   }
 
+  it("scrolls the Ciclo, the days and the tasks, keeping the header and the footer in view", async () => {
+    // With the Ciclo's coincidences and the tasks, the panel outgrew the
+    // screen: its window stopped at the work area and cut the tasks off,
+    // with no way to reach them (2026-11-29). The settings already scrolled
+    // (`CalendarSettings scroll`); the panel itself did not.
+    const meeting = event({ id: "daily", title: "Daily" });
+    const task: CalendarTask = {
+      account: "max@example.com",
+      list: "l",
+      listName: "Tarefas",
+      id: "t1",
+      title: "Check the goals",
+      notes: null,
+      due: "2026-10-27",
+      late: true,
+      link: null,
+    };
+    answerBoth(
+      view([meeting], "ok", [task]),
+      cycleView({
+        coinciding: [
+          { event: meeting, day: TODAY, expected: { phase: "sensitive" } },
+        ],
+      }),
+    );
+    show(withCycle());
+
+    await screen.findByRole("region", { name: text.cycle.title });
+    await screen.findByRole("region", { name: text.tasks });
+    const scroll = document.querySelector(".cal-scroll");
+    expect(scroll).not.toBeNull();
+    const body = within(scroll as HTMLElement);
+    expect(body.getByRole("region", { name: text.cycle.title })).toBeVisible();
+    expect(body.getByRole("region", { name: text.today })).toBeVisible();
+    expect(body.getByRole("region", { name: text.tomorrow })).toBeVisible();
+    expect(body.getByRole("region", { name: text.tasks })).toBeVisible();
+    // The header (title and Ajustes) and the footer stay out of it.
+    expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(body.queryByRole("heading", { level: 1 })).toBeNull();
+    expect(body.queryByText(text.footer)).toBeNull();
+  });
+
   it("opens with the phase, today's notices and what coincides", async () => {
     const trip = event({
       id: "trip",

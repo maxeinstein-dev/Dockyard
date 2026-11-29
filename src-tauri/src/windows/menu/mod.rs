@@ -82,6 +82,14 @@ thread_local! {
     static ON_HOT: RefCell<Option<OnHot>> = const { RefCell::new(None) };
 }
 
+/// Lets go of the open menu and what draws it, on the main thread, as the
+/// app ends: for the same reason as the previews (`previews::shutdown`). A
+/// menu's loop running then sees no menu and ends.
+pub fn shutdown() {
+    let menu = MENU.with(|slot| slot.try_borrow_mut().ok().and_then(|mut menu| menu.take()));
+    drop(menu);
+}
+
 /// Runs `change` on the open menu, if any. Nothing in it may send a message
 /// to the menu's window (that would come back here while it is borrowed).
 fn with_menu<T>(change: impl FnOnce(&mut Menu) -> T) -> Option<T> {

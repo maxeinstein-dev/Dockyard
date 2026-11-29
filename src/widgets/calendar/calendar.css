@@ -233,8 +233,8 @@
   }
 }
 
-/* The settings scroll: with the Ciclo's (spec 0031) they outgrow the
-   screen. */
+/* The panel's body and the settings scroll: with the Ciclo's (spec 0031)
+   they outgrow the screen. */
 .cal-scroll {
   display: grid;
   gap: 14px;
