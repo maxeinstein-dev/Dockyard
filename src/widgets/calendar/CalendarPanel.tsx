@@ -322,90 +322,94 @@ function CalendarPanel({
         onAdjust={onAdjust}
         focusAction={returnedFromSettings}
       />
-      {notice ? <p className="cal-notice">{notice}</p> : null}
-      {instance.config.cycle !== null ? (
-        <CycleSection
-          view={cycle}
-          symbol={instance.config.cycle.symbol}
-          onOpen={(event, day) => setOpenAhead({ event, day })}
-        />
-      ) : null}
-      {snapshot === null ? (
-        <p className="cal-empty">{text.loading}</p>
-      ) : (
-        days.map(({ name, day }) => {
-          const events = shown.filter(
-            (event) =>
-              dayOf(event.start, offset) <= day &&
-              (event.allDay
-                ? dayOf(event.end - 1, offset) >= day
-                : dayOf(event.start, offset) === day) &&
-              (event.allDay || event.end > now || day > today),
-          );
-          return (
-            <section key={name} className="cal-day" aria-label={name}>
-              <h3 className="cal-day-name">{name}</h3>
-              {events.length === 0 ? (
-                <p className="cal-empty">{text.free}</p>
-              ) : (
-                <ul className="cal-list">
-                  {events.map((event) => {
-                    const title = titleOf(event, text);
-                    const under = !event.allDay && event.start <= now;
-                    return (
-                      <li
-                        key={event.id + event.calendar}
-                        className={event.allDay ? "all-day" : undefined}
-                      >
-                        <EventBlock
-                          color={event.color}
-                          onClick={() => setOpen(event.id)}
+      {/* The body scrolls, as the settings do: with the Ciclo's
+          coincidences and the tasks it outgrows the screen. */}
+      <div className="cal-scroll">
+        {notice ? <p className="cal-notice">{notice}</p> : null}
+        {instance.config.cycle !== null ? (
+          <CycleSection
+            view={cycle}
+            symbol={instance.config.cycle.symbol}
+            onOpen={(event, day) => setOpenAhead({ event, day })}
+          />
+        ) : null}
+        {snapshot === null ? (
+          <p className="cal-empty">{text.loading}</p>
+        ) : (
+          days.map(({ name, day }) => {
+            const events = shown.filter(
+              (event) =>
+                dayOf(event.start, offset) <= day &&
+                (event.allDay
+                  ? dayOf(event.end - 1, offset) >= day
+                  : dayOf(event.start, offset) === day) &&
+                (event.allDay || event.end > now || day > today),
+            );
+            return (
+              <section key={name} className="cal-day" aria-label={name}>
+                <h3 className="cal-day-name">{name}</h3>
+                {events.length === 0 ? (
+                  <p className="cal-empty">{text.free}</p>
+                ) : (
+                  <ul className="cal-list">
+                    {events.map((event) => {
+                      const title = titleOf(event, text);
+                      const under = !event.allDay && event.start <= now;
+                      return (
+                        <li
+                          key={event.id + event.calendar}
+                          className={event.allDay ? "all-day" : undefined}
                         >
-                          <span className="cal-time">
-                            {event.allDay
-                              ? text.allDay
-                              : under
-                                ? text.now
-                                : clockText(event.start, offset)}
-                          </span>
-                          <span className="cal-title">{title}</span>
-                        </EventBlock>
-                        {event.join && !event.allDay ? (
-                          <button
-                            type="button"
-                            className="secondary-button cal-join"
-                            aria-label={format(text.joinNamed, { title })}
-                            onClick={() =>
-                              void openCalendarLink(event.join ?? "")
-                            }
+                          <EventBlock
+                            color={event.color}
+                            onClick={() => setOpen(event.id)}
                           >
-                            {text.join}
-                          </button>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
-          );
-        })
-      )}
-      {snapshot !== null && instance.config.tasks ? (
-        <Tasks
-          tasks={snapshot.tasks}
-          order={instance.config.taskOrder}
-          onOrder={
-            onUpdate
-              ? (taskOrder) =>
-                  onUpdate({
-                    label: instance.label,
-                    config: { ...instance.config, taskOrder },
-                  })
-              : undefined
-          }
-        />
-      ) : null}
+                            <span className="cal-time">
+                              {event.allDay
+                                ? text.allDay
+                                : under
+                                  ? text.now
+                                  : clockText(event.start, offset)}
+                            </span>
+                            <span className="cal-title">{title}</span>
+                          </EventBlock>
+                          {event.join && !event.allDay ? (
+                            <button
+                              type="button"
+                              className="secondary-button cal-join"
+                              aria-label={format(text.joinNamed, { title })}
+                              onClick={() =>
+                                void openCalendarLink(event.join ?? "")
+                              }
+                            >
+                              {text.join}
+                            </button>
+                          ) : null}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            );
+          })
+        )}
+        {snapshot !== null && instance.config.tasks ? (
+          <Tasks
+            tasks={snapshot.tasks}
+            order={instance.config.taskOrder}
+            onOrder={
+              onUpdate
+                ? (taskOrder) =>
+                    onUpdate({
+                      label: instance.label,
+                      config: { ...instance.config, taskOrder },
+                    })
+                : undefined
+            }
+          />
+        ) : null}
+      </div>
       <PanelFooter>{text.footer}</PanelFooter>
     </>
   );
