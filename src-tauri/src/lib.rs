@@ -359,6 +359,9 @@ pub(crate) fn release_on_exit<R: Runtime>(app: &AppHandle<R>) {
     if RELEASED.swap(true, Ordering::SeqCst) {
         return;
     }
+    // Sair, the end of the session or the installer: every exit leaves a
+    // line, so a dock that vanished can be told from one that crashed.
+    log::info!("exit: the app lets go of everything and closes");
     // The edge and the taskbar go back before anything else.
     #[cfg(windows)]
     {

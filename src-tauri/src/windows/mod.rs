@@ -68,6 +68,7 @@ pub mod recent_files;
 #[cfg(windows)]
 pub mod recovery;
 pub mod screenshots;
+pub mod session;
 pub mod settings_window;
 #[cfg(windows)]
 pub mod shell_target;
