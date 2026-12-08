@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
+<defs>
+<linearGradient id="ga7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4267cd"/><stop offset="1" stop-color="#2a499d"/></linearGradient>
+<radialGradient id="ba7" cx="50%" cy="-12%" r="75%" fx="50%" fy="-12%"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".6" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<clipPath id="ca7"><path d="M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z"/></clipPath>
+</defs>
+<path d="M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z" fill="url(#ga7)"/>
+<path d="M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z" fill="url(#ba7)"/>
+<path d="M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z" fill="none" stroke="#fff" stroke-opacity=".30" stroke-width="1.6" clip-path="url(#ca7)" transform="translate(0 0.9)"/>
+<g clip-path="url(#ca7)"><rect x="14" y="14" width="18" height="72" rx="9" fill="#fff" fill-opacity="0.5"/><rect x="17" y="18" width="12" height="14" rx="4" fill="#fff" fill-opacity="1"/><rect x="17" y="68" width="12" height="14" rx="4" fill="#fff" fill-opacity="1"/><rect x="39" y="39" width="22" height="22" rx="7" fill="#fff" fill-opacity="1"/><path d="M47 21 H52 A29 29 0 0 1 52 79 H47" fill="none" stroke="#fff" stroke-opacity="1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
