@@ -46,7 +46,8 @@ const translations = {
     b4Text:
       "Configurações e widgets ficam em SQLite no seu computador. As versões saem de uma tag, e cada pacote de atualização é assinado e conferido pelo app antes de instalar.",
     by: "Um projeto independente de",
-    disclaimer: "O Dockyard não é afiliado ao PrimoDock.",
+    disclaimer:
+      "O PrimoDock serviu de inspiração para eu criar o meu próprio dock e resolver os problemas do meu dia a dia.",
   },
 };
 
