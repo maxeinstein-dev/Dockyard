@@ -31,7 +31,7 @@ const translations = {
       "Alt+Espaço abre apps, contas, conversão de unidades e moedas, busca na web por palavra-chave, arquivos, janelas abertas e o histórico da área de transferência.",
     f6Title: "Do seu jeito",
     f6Text:
-      "14 estilos de barra, temas, 15 pacotes de ícones embutidos e os seus próprios, português e inglês, e atualização automática.",
+      "17 estilos de barra, temas, 18 pacotes de ícones embutidos e os seus próprios, português e inglês, e atualização automática.",
     buildTitle: "Como é construído",
     b1Title: "Duas camadas com fronteira clara",
     b1Text:
@@ -44,7 +44,7 @@ const translations = {
       "Vitest e Testing Library no frontend, cargo test e clippy no Rust, e testes de ponta a ponta com WebdriverIO num build isolado que nunca toca nos seus dados.",
     b4Title: "Dados locais, atualização assinada",
     b4Text:
-      "Configurações e widgets ficam em SQLite no seu computador. As versões saem de uma tag, com instalador e manifesto de atualização assinados.",
+      "Configurações e widgets ficam em SQLite no seu computador. As versões saem de uma tag, e cada pacote de atualização é assinado e conferido pelo app antes de instalar.",
     by: "Um projeto independente de",
     disclaimer: "O Dockyard não é afiliado ao PrimoDock.",
   },
