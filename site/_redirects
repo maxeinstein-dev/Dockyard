@@ -1,0 +1,5 @@
+# dockyard.maxsueleinstein.dev (Cloudflare Pages, root site/, no build).
+# The product page now lives in the portfolio. Nothing the app uses is
+# served here: downloads and the updater manifest are on GitHub Releases,
+# and the privacy policy is maxsueleinstein.dev/dockmax/privacidade/.
+/* https://maxsueleinstein.dev/dockyard/ 301

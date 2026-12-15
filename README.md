@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/maxeinstein-dev/Dockyard/actions/workflows/ci.yml/badge.svg)](https://github.com/maxeinstein-dev/Dockyard/actions/workflows/ci.yml)
 
-**Site:** [dockyard.maxsueleinstein.dev](https://dockyard.maxsueleinstein.dev) · **Baixar:** [último Release](https://github.com/maxeinstein-dev/Dockyard/releases/latest)
+**Site:** [maxsueleinstein.dev/dockyard](https://maxsueleinstein.dev/dockyard/) · **Baixar:** [último Release](https://github.com/maxeinstein-dev/Dockyard/releases/latest)
 
 Aplicativo desktop para Windows 11 que troca a barra de tarefas por um dock personalizável, com widgets, lançador e espaços de trabalho.
 
