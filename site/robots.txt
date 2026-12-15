@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dockyard.maxsueleinstein.dev/sitemap.xml
